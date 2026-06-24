@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Solana Price Calculator</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="app-header">
+        <div class="brand">
+          <img src="icons/icon48.png" alt="" class="brand-logo">
+          <h1>Bag <span>Watch</span></h1>
+        </div>
+        <button id="refresh-button" class="icon-button" type="button" title="Refresh price" aria-label="Refresh price">
+          <span aria-hidden="true">↻</span>
+        </button>
+        <button id="settings-button" class="icon-button" type="button" title="Settings" aria-label="Settings">
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </header>
+
+      <section class="portfolio-card" aria-label="Portfolio">
+        <div>
+          <p class="eyebrow">Portfolio</p>
+          <p id="portfolio-value" class="portfolio-value">$--</p>
+          <p class="pnl-row"><span>PnL since added</span><strong id="portfolio-pnl" class="portfolio-pnl">$--</strong></p>
+        </div>
+        <div class="chart-tile" aria-hidden="true">
+          <span>⌁</span>
+        </div>
+      </section>
+
+      <section class="tokens" aria-label="Tracked assets">
+        <div class="section-heading">
+          <h2>Tracked Assets</h2>
+          <span id="updated-at">Updating...</span>
+        </div>
+        <div id="token-list" class="token-list"></div>
+      </section>
+
+      <button id="open-add-button" class="add-main-button" type="button">
+        <span>Add Asset</span>
+        <strong aria-hidden="true">+</strong>
+      </button>
+
+      <p id="status-message" class="status" role="status"></p>
+
+      <form id="add-token-form" class="detail-screen add-screen" autocomplete="off" hidden>
+        <div class="detail-header">
+          <button id="add-back-button" class="ghost-button" type="button">Back</button>
+        </div>
+        <h2>Add Asset</h2>
+        <div class="field-row">
+          <label for="asset-search-input">Search assets</label>
+          <input id="asset-search-input" type="search" placeholder="Search by symbol or name">
+        </div>
+        <div id="asset-browser-list" class="asset-browser-list"></div>
+        <button id="load-more-assets" class="secondary-button" type="button">Load more</button>
+        <button class="primary-button" type="submit">Add asset</button>
+      </form>
+
+      <section id="asset-detail-screen" class="detail-screen" aria-label="Asset details" hidden>
+        <div class="detail-header">
+          <button id="detail-back-button" class="ghost-button" type="button">Back</button>
+          <button id="detail-remove-button" class="ghost-button danger" type="button">Remove</button>
+        </div>
+        <div class="detail-hero">
+          <div id="detail-avatar" class="asset-avatar detail-avatar"></div>
+          <div>
+            <p id="detail-symbol" class="detail-symbol">ASSET</p>
+            <p id="detail-name" class="detail-name">Asset name</p>
+          </div>
+        </div>
+        <div class="detail-stats">
+          <div>
+            <span>Price</span>
+            <strong id="detail-price">$--</strong>
+          </div>
+          <div>
+            <span>Bag value</span>
+            <strong id="detail-value">$--</strong>
+          </div>
+          <div>
+            <span>Entry</span>
+            <strong id="detail-entry">$--</strong>
+          </div>
+          <div>
+            <span>PnL</span>
+            <strong id="detail-pnl">$--</strong>
+          </div>
+        </div>
+        <div class="field-row">
+          <label for="detail-amount-input">Holdings amount</label>
+          <input id="detail-amount-input" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
+        </div>
+        <button id="detail-save-button" class="primary-button" type="button">Save holdings</button>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

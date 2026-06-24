@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="560" viewBox="0 0 1400 560">
+<style>
+  .bg { fill: #0b0c0f; }
+  .panel { fill: #15161a; stroke: #2b2d34; stroke-width: 1.5; }
+  .panel2 { fill: #1b1c21; stroke: #2b2d34; stroke-width: 1.2; }
+  .muted { fill: #9a9aa3; font-weight: 600; }
+  .text { fill: #f4f4f5; font-weight: 800; }
+  .title { fill: #f4f4f5; font-weight: 900; }
+  .green { fill: #35e089; font-weight: 900; }
+  .red { fill: #ff5c77; font-weight: 900; }
+  .yellow { fill: #d6fb70; font-weight: 900; }
+  .pill-green { fill: rgba(53,224,137,.14); stroke: rgba(53,224,137,.36); stroke-width: 1; }
+  text { font-family: Inter, Arial, Helvetica, sans-serif; letter-spacing: 0; }
+</style>
+<rect class="bg" width="1400" height="560"/>
+
+<image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAEeUlEQVR42u2d0ZGrIBSGt4SUYAmWQAkpgRIswQ5SgiWkBEvwbV8tgQL2Ya+ZYWccbyJHBAT9vpnzspsY5Pwc4Aj49QUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAkDffP81tsvtkj8n6ycbJfhc22v897Gdv1Fz5jn858vnG2VJ7ffdOTZbneP2hlfva61qams3f8bUN47+R7HXtmprO0/ltRMcvraXG8xrg9QmdP48GDBQzcP6wsS/vJmsmUwtr7P+2jB0GRFCG81+OVRuurex3EEHhzn9N46odv1MJp5GIILEAXM43IefvNp9gXCLAM2mc3wlaYxXhdyuB8Do8FD+zd1goFnY9ZA4jVr45uh8WiMAwHkgf+pNWukCMdAWBK1w5wm59QJlqR5kUngtX2X2OaVlH+rnHc/Fb/5BB+QaiwHGtX2UuUKJAxH62L0SkPD6ONPJXGZVTMSOIU7GmlNC6EgUMnvSr0HtJ2bbSylty+DcZl9nQDVy4MksUbYmjf5VxuRWzgTAV2XyqyALK/kkADZ6VV+Kz1MTKymzgiWfllTiWuhx75fnAiGf3h9F7AWW/l9p9lTAArAoof8VAMNJI+gQRTOFh/xnAWNA9jMwEwg+izAHbv3zNsKcwvADOYAhAMII2JxaA4cHQZ+frEzt+aRqPX9f5iEA67buAqas7/ybYj2/sY9b2zZ7+XK21ZTaC8wpuVxaAa8TfllxBVuAtM4PPFWSu0Ec6xjjmqs5fW0P3OOH9PlgzKM/43SL/9tu+O0F3QIZwViF9ijV/9ulcYxeZjMKDpJ72O1XgsnTsIHILoA10fR3o+Lg+1HhkJeohgFACsGOLMcKcfdzbVyOAiAKwoT7FgZG9b9eAACIJwA7iTOKHOgoBZCCAg58jaARwoAAEx7TMU8la0mptNNHCVO6mdX4IIKAABM8RzFoLtU5urbk+Z0Lk8xFAWAG0PkfG2ajx6ZUx9YrYhr35fAQQVgDGw/mVozWbTyN8hwgMAkgoAMcaAuWRiRNlIn1/FwGEF4DX9ivhoM44rjFGKDcCSFGR0uldbuVGAP9/twncekNEkQYBpBNA7ZOcEe45aD2TTjUCSDsLGLeuJxBM5wbHd82ebWsIIKwAtCM5szan77e8BWwld7ApJYwAwqeCnW/wWJnXV1ZE2vEZ5xtKSAUfJ4BKOLUb7Jo8vVgGdrM2/5u2nx2EzxkqBHCQAGbh+Yj9hGbrgQ8IIIIAZpFgSOh8rxdTIYBIAtg4zTtsizcCiCyADQM3H+v2rhJGAAkEsBDCY+cC0dFeowpUJgQwq4xnqgMV7UCxFewN+NsT0MY40SvlPZcggLbk4+A8IxIbRBet8vcqLcLxEuprnh/oCMfdie6z8336eHYB6FibMDIK+/03R8WsVtIgTLx0s1W8uVsnva+vq3NgKjeHI+M4O9iK4H5BAXBe4BsRmIu0fJy/Y9BUsvVnzHHEEII6mRB6jor3jwh6lsbtC7G/dLKmxQMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAeP4BMhovIthKdHQAAAAASUVORK5CYII=" x="96" y="92" width="122" height="122"/>
+<text x="96" y="270" class="title" font-size="64">Bag Watch</text>
+<text x="100" y="322" class="muted" font-size="28">See your bags where assets are mentioned</text>
+<rect x="100" y="370" width="230" height="44" rx="12" fill="#d6fb70"/>
+<text x="215" y="399" text-anchor="middle" fill="#15161a" font-family="Arial" font-size="18" font-weight="900">Track on X</text>
+
+<g transform="translate(610 92) scale(1.18)">
+  <rect class="panel" x="0" y="0" width="500" height="250" rx="18"/>
+  <circle cx="42" cy="42" r="21" fill="#22242a"/>
+  <text x="76" y="36" class="text" font-size="19">crypto builder</text>
+  <text x="76" y="58" class="muted" font-size="14">@bags · now</text>
+  <g transform="translate(76 82)">
+    <rect x="0" y="0" width="128" height="30" rx="7" fill="#111216" stroke="rgba(53,224,137,.4)"/>
+    <text x="12" y="20" class="green" font-size="14">$1,248.20 up</text>
+    <rect x="138" y="0" width="112" height="30" rx="7" fill="#111216" stroke="rgba(255,92,119,.35)"/>
+    <text x="150" y="20" class="red" font-size="14">$82.40 down</text>
+  </g>
+  <text x="76" y="144" class="text" font-size="18">When SOL or BONK trends,</text>
+  <text x="76" y="172" class="text" font-size="18">your bag value shows first.</text>
+  <rect class="panel2" x="76" y="198" width="336" height="1" rx="1"/>
+</g>
+<rect class="panel" x="965" y="250" width="300" height="196" rx="22"/>
+<text x="994" y="298" class="muted" font-size="18">Portfolio</text>
+<text x="994" y="348" class="text" font-size="42">$4,910.32</text>
+<text x="994" y="385" class="green" font-size="22">PnL +$327.44</text>
+
+<g transform="translate(994 408)">
+  <circle cx="21" cy="21" r="18" fill="#0f1013" stroke="#2b2d34" stroke-width="1.3"/>
+  <text x="21" y="27" text-anchor="middle" class="yellow" font-size="13">JU</text>
+  <text x="52" y="18" class="text" font-size="18">JUP</text>
+  <text x="52" y="39" class="muted" font-size="14">42 JUP</text>
+  <text x="224" y="18" text-anchor="end" class="text" font-size="18">$184.20</text>
+  <text x="224" y="39" text-anchor="end" class="green" font-size="14">Up 9.10%</text>
+</g>
+
+</svg>

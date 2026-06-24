@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bag Watch Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="settings">
+      <section class="panel">
+        <p class="eyebrow">Bag Watch</p>
+        <h1>Settings</h1>
+        <label for="api-key-input">Tokens.xyz API key</label>
+        <input id="api-key-input" type="password" autocomplete="off" placeholder="tok_...">
+        <div class="actions">
+          <button id="save-button" type="button">Save key</button>
+          <button id="clear-button" type="button">Clear</button>
+        </div>
+        <p id="status-message" class="status" role="status"></p>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>
