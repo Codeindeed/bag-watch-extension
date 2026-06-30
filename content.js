@@ -43,28 +43,6 @@ function trendLabel(asset) {
   return `${change >= 0 ? "+" : "-"}${Math.abs(change).toFixed(2)}%`;
 }
 
-function fallbackLogo(symbol) {
-  return `<span class="shw-fallback">${escapeHtml(String(symbol || "?").slice(0, 2))}</span>`;
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-    return entities[char];
-  });
-}
-
-function safeImageUrl(value) {
-  const url = String(value || "");
-  return /^https?:\/\//i.test(url) ? url : "";
-}
-
 function fallbackPriceForAsset(asset) {
   const symbol = String(asset?.symbol || "").toUpperCase();
   if (FALLBACK_PRICES[symbol]) return FALLBACK_PRICES[symbol];

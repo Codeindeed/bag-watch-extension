@@ -118,10 +118,6 @@ function fallbackAssetSnapshot(asset) {
   };
 }
 
-function normalizeMint(value) {
-  return value.trim();
-}
-
 function makeAssetId(asset) {
   const id = asset.assetId || asset.id || asset.slug || asset.name || asset.symbol;
   return String(id).toLowerCase();
@@ -319,7 +315,14 @@ function assetMetaLine(token) {
 }
 
 async function getStoredTokens() {
-  const result = await chrome.storage.local.get([TOKENS_KEY, SOL_AMOUNT_KEY, "solPrice", "solPriceUpdatedAt"]);
+  const result = await chrome.storage.local.get([
+    TOKENS_KEY,
+    SOL_AMOUNT_KEY,
+    "solPrice",
+    "solPriceUpdatedAt",
+    "solAddedAt",
+    "solAddedPrice"
+  ]);
   const customTokens = Array.isArray(result[TOKENS_KEY]) ? result[TOKENS_KEY] : [];
   const solToken = {
     ...DEFAULT_TOKENS[0],
@@ -341,20 +344,6 @@ async function saveCustomTokens(tokens) {
     solAddedAt: sol?.addedAt || null,
     solAddedPrice: Number(sol?.addedPrice) || Number(sol?.price) || null
   });
-}
-
-async function fetchSolPrice() {
-  const data = await tokensRequest("/assets/solana");
-  const price = readNestedPrice(data);
-  if (!Number.isFinite(price)) throw new Error("SOL price was not found");
-
-  await chrome.storage.local.set({
-    solPrice: price,
-    solPriceUpdatedAt: Date.now(),
-    solPriceError: ""
-  });
-
-  return price;
 }
 
 async function fetchSolAsset() {
@@ -430,6 +419,7 @@ function normalizeAsset(rawAsset) {
   const symbol = readSymbol(rawAsset).toUpperCase();
   const name = readName(rawAsset);
   const mint = readMint(rawAsset);
+  const price = readNestedPrice(rawAsset);
 
   if (!assetId || !symbol) return null;
 
@@ -441,26 +431,13 @@ function normalizeAsset(rawAsset) {
     mint,
     kind: "asset",
     source: "Tokens.xyz",
-    price: readNestedPrice(rawAsset),
+    price,
     change24h: readNestedChange(rawAsset),
     image: readNestedImage(rawAsset),
     amount: 0,
-    updatedAt: readNestedPrice(rawAsset) ? Date.now() : null,
+    updatedAt: price ? Date.now() : null,
     error: ""
   };
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => {
-    const entities = {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    };
-    return entities[char];
-  });
 }
 
 function normalizeSearchValue(value) {
@@ -629,7 +606,7 @@ async function refreshPrices() {
 }
 
 function renderTokenList() {
-  els.tokenList.innerHTML = "";
+  els.tokenList.replaceChildren();
 
   state.tokens.forEach((token) => {
     const row = document.createElement("div");
@@ -671,7 +648,9 @@ function renderTokenList() {
     price.className = "token-price";
     const amount = Number(token.amount) || 0;
     const value = amount * Number(token.price);
-    price.innerHTML = `<strong>${formatUsd(Number.isFinite(value) && amount > 0 ? value : Number(token.price))}</strong>`;
+    const priceValue = document.createElement("strong");
+    priceValue.textContent = formatUsd(Number.isFinite(value) && amount > 0 ? value : Number(token.price));
+    price.append(priceValue);
 
     const trend = document.createElement("span");
     const change = portfolioChange(token);
@@ -710,7 +689,7 @@ function renderTokenList() {
 
 function renderAssetPicker() {
   const selectedValue = state.selectedTokenId;
-  els.assetBrowserList.innerHTML = "";
+  els.assetBrowserList.replaceChildren();
 
   if (!state.availableAssets.length) {
     const empty = document.createElement("p");
@@ -752,7 +731,11 @@ function renderAssetPicker() {
 
     const copy = document.createElement("span");
     copy.className = "asset-browser-copy";
-    copy.innerHTML = `<strong>${escapeHtml(asset.symbol)}</strong><small>${escapeHtml(asset.name)}</small>`;
+    const symbol = document.createElement("strong");
+    symbol.textContent = asset.symbol;
+    const name = document.createElement("small");
+    name.textContent = asset.name;
+    copy.append(symbol, name);
 
     const price = document.createElement("span");
     price.className = "asset-browser-price";
@@ -786,7 +769,7 @@ function renderAssetDetail() {
   const pnl = value - cost;
   const change = portfolioChange(token);
 
-  els.detailAvatar.innerHTML = "";
+  els.detailAvatar.replaceChildren();
   if (token.image) {
     const img = document.createElement("img");
     img.src = token.image;
@@ -966,10 +949,14 @@ async function loadAssets(query = "", append = false) {
 }
 
 async function init() {
-  state.tokens = await getStoredTokens();
-  render();
-  loadAssets();
-  refreshPrices();
+  try {
+    state.tokens = await getStoredTokens();
+    render();
+    loadAssets();
+    refreshPrices();
+  } catch (error) {
+    setStatus(error instanceof Error ? error.message : "Could not initialize Bag Watch", true);
+  }
 }
 
 els.refreshButton.addEventListener("click", refreshPrices);

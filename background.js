@@ -229,7 +229,14 @@ async function fetchAssetSnapshot(asset) {
 }
 
 async function getTrackedAssetsWithPrices() {
-  const result = await chrome.storage.local.get([TOKENS_KEY, SOL_AMOUNT_KEY, "solPrice", "solPriceUpdatedAt"]);
+  const result = await chrome.storage.local.get([
+    TOKENS_KEY,
+    SOL_AMOUNT_KEY,
+    "solPrice",
+    "solPriceUpdatedAt",
+    "solAddedAt",
+    "solAddedPrice"
+  ]);
   const customAssets = Array.isArray(result[TOKENS_KEY]) ? result[TOKENS_KEY] : [];
   const baseAssets = [
     {
